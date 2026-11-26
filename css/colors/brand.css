@@ -1,0 +1,9 @@
+/* Гранд Отель — официальная фирменная палитра
+   Brand Gold #C9A96A · Cream Beige #F5F0E8 · Dark Brown #4A3F35 · Grand Olive #415220 */
+:root {
+  --primary-color: #C9A96A;
+  --primary-color-rgb: 201, 169, 106;
+  --primary-color-2-rgb: 65, 82, 32;
+  --tertiary-color: #415220;
+  --quaternary-color: #4A3F35;
+}

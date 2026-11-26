@@ -1,0 +1,544 @@
+/* ============================================================
+   ГРАНД ОТЕЛЬ 4★ ПОЛОЦК — премиальная фирменная тема
+   Палитра: Brand Gold #C9A96A · Cream Beige #F5F0E8
+            Dark Brown #4A3F35 · Grand Olive #415220
+   (допускаются только оттенки и прозрачность этих четырёх цветов)
+   Подключается ПОСЛЕ style.css / coloring.css / colors/brand.css
+   ============================================================ */
+
+:root {
+  /* базовые переменные шаблона — в фирменных тонах */
+  --title-font-color: #4A3F35;
+  --body-font-color: #5D5145;
+  --dark-body-font-color: rgba(245, 240, 232, .74);
+  --bg-dark-1: #2E2721;
+  --bg-dark-1-rgb: 46, 39, 33;
+  --bg-dark-2: #3A3128;
+  --bg-dark-3: #4A3F35;
+  --bg-grey: #EDE6D9;
+  --bg-light: #F5F0E8;
+  --bg-color-even: #EFE8DC;
+  --bg-color-odd: #F5F0E8;
+  --border-default: solid 1px rgba(74, 63, 53, .16);
+  --btn-rounded: 3px;
+  --rounded-1: 10px;
+
+  /* фирменные тона */
+  --gh-gold: #C9A96A;
+  --gh-gold-rgb: 201, 169, 106;
+  --gh-gold-deep: #9A7B45;
+  --gh-gold-light: #D9C08E;
+  --gh-cream: #F5F0E8;
+  --gh-cream-rgb: 245, 240, 232;
+  --gh-paper: #FBF8F2;
+  --gh-card: #FDFBF7;
+  --gh-line: #EAE2D3;
+  --gh-brown: #4A3F35;
+  --gh-brown-rgb: 74, 63, 53;
+  --gh-brown-deep: #2E2721;
+  --gh-olive: #415220;
+  --gh-olive-rgb: 65, 82, 32;
+}
+
+/* ---------- база ---------- */
+
+html {
+  background: var(--gh-brown-deep);
+}
+
+body {
+  background: var(--gh-paper);
+  color: var(--body-font-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: var(--gh-brown-deep);
+  background: var(--gh-gold);
+}
+::-moz-selection {
+  color: var(--gh-brown-deep);
+  background: var(--gh-gold);
+}
+
+body::-webkit-scrollbar { width: 10px; }
+body::-webkit-scrollbar-track { background: var(--gh-brown-deep); }
+body::-webkit-scrollbar-thumb {
+  background: var(--gh-gold);
+  border-radius: 5px;
+  border: 2px solid var(--gh-brown-deep);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--title-font-color);
+}
+
+h1, h2 { letter-spacing: .01em; }
+
+.text-light, .text-light p, .text-light li, .text-light span,
+.dark-scheme {
+  color: var(--dark-body-font-color);
+}
+.text-light h1, .text-light h2, .text-light h3,
+.text-light h4, .text-light h5, .text-light h6 {
+  color: var(--gh-cream);
+}
+.text-white { color: var(--gh-cream) !important; }
+
+a { color: var(--gh-gold-deep); }
+a:hover { color: var(--gh-brown); }
+.text-light a { color: var(--gh-gold); }
+.text-light a:hover { color: var(--gh-gold-light); }
+
+/* ---------- шапка ---------- */
+
+header {
+  background: var(--gh-brown-deep);
+}
+header.transparent { background: none; }
+
+header.smaller,
+header.smaller.scroll-light,
+header.smaller.scroll-blur {
+  background: rgba(46, 39, 33, .97);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(var(--gh-gold-rgb), .35);
+  box-shadow: 0 10px 30px rgba(46, 39, 33, .35);
+}
+
+#topbar {
+  border-bottom: solid 1px rgba(var(--gh-gold-rgb), .28);
+}
+#topbar a { color: rgba(var(--gh-cream-rgb), .8); }
+#topbar a:hover { color: var(--gh-gold); }
+#topbar i, #topbar a i { color: var(--gh-gold); }
+#topbar.topbar-dark { background: rgba(46, 39, 33, .35); }
+
+#topbar .social-icons a { color: rgba(var(--gh-cream-rgb), .8); }
+#topbar .social-icons a:hover { color: var(--gh-gold); }
+
+header #mainmenu a.menu-item {
+  color: var(--gh-cream);
+  letter-spacing: .06em;
+}
+header #mainmenu a.menu-item:hover,
+header #mainmenu a.menu-item.active {
+  color: var(--gh-gold);
+}
+header.smaller #mainmenu a.menu-item { color: var(--gh-cream); }
+header.smaller #mainmenu a.menu-item:hover,
+header.smaller #mainmenu a.menu-item.active { color: var(--gh-gold); }
+
+#mainmenu li ul {
+  background: var(--gh-brown-deep);
+  border: 1px solid rgba(var(--gh-gold-rgb), .25);
+  box-shadow: 0 20px 40px rgba(46, 39, 33, .4);
+}
+#mainmenu li li a.menu-item { color: rgba(var(--gh-cream-rgb), .85); }
+#mainmenu li li a.menu-item:hover,
+#mainmenu ul li:hover > a.menu-item {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+
+#menu-btn { color: var(--gh-cream); }
+header.header-mobile { background: var(--gh-brown-deep); }
+
+.btn-rsvp {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+.btn-rsvp:hover { background: var(--gh-cream); color: var(--gh-brown-deep); }
+
+/* ---------- кнопки ---------- */
+
+.btn-main,
+input[type=button].btn-main,
+a.btn-main,
+#mainmenu li ul.mega a.btn-main {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+  border: 1px solid var(--gh-gold);
+  font-weight: 500;
+  letter-spacing: .18em;
+  padding: 12px 30px;
+  border-radius: 3px;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.btn-main:hover,
+a.btn-main:hover {
+  background: var(--gh-brown);
+  border-color: var(--gh-brown);
+  color: var(--gh-gold);
+  box-shadow: 0 12px 28px rgba(var(--gh-brown-rgb), .35);
+}
+.btn-main.btn-sm { padding: 8px 20px; font-size: 12px; }
+.btn-main.big { padding: 18px 40px; }
+
+a.btn-main.btn-light-trans {
+  background: rgba(var(--gh-brown-rgb), .06);
+  color: var(--gh-brown);
+  border-color: transparent;
+}
+a.btn-main.btn-light-trans:hover {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+a.btn-main.btn-dark-trans {
+  background: rgba(var(--gh-cream-rgb), .1);
+  color: var(--gh-cream);
+  border-color: transparent;
+}
+a.btn-main.btn-dark-trans:hover {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+
+a.btn-line, a.btn-line:hover {
+  background: none;
+  border: solid 1px var(--gh-gold);
+  color: var(--gh-gold-deep);
+  letter-spacing: .18em;
+  padding: 12px 30px;
+  border-radius: 3px;
+  transition: background .25s ease, color .25s ease;
+}
+a.btn-line:hover {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+.text-light a.btn-line {
+  color: var(--gh-cream);
+  border-color: rgba(var(--gh-cream-rgb), .55);
+}
+.text-light a.btn-line:hover {
+  background: var(--gh-gold);
+  border-color: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+
+a.btn-border { border-color: rgba(var(--gh-gold-rgb), .6); color: var(--gh-gold-deep); }
+a.btn-border:hover { background: var(--gh-gold); color: var(--gh-brown-deep); }
+
+/* оливковый — вторичный фирменный акцент */
+.btn-main.secondary,
+a.btn-main.invert,
+.bg-color-2,
+.bg-color-secondary,
+section.bg-color-2,
+section.bg-color-secondary {
+  background: var(--gh-olive);
+}
+.btn-main.secondary, a.btn-main.invert { color: var(--gh-cream); border-color: var(--gh-olive); }
+.btn-main.secondary:hover, a.btn-main.invert:hover {
+  background: var(--gh-brown);
+  border-color: var(--gh-brown);
+  color: var(--gh-gold);
+}
+
+.applyBtn.btn-success { color: var(--gh-brown-deep); }
+
+/* ---------- главный слайдер ---------- */
+
+.sw-overlay,
+.sw-overlay.op-2 {
+  opacity: 1;
+  background: linear-gradient(180deg,
+    rgba(46, 39, 33, .5) 0%,
+    rgba(46, 39, 33, .38) 45%,
+    rgba(46, 39, 33, .72) 100%);
+}
+
+.d-stars i { color: var(--gh-gold); letter-spacing: 4px; }
+
+h1.slider-title {
+  color: var(--gh-cream);
+  text-shadow: 0 2px 24px rgba(46, 39, 33, .5);
+}
+.slider-teaser { color: rgba(var(--gh-cream-rgb), .88); }
+.slider-extra { color: var(--gh-gold); }
+
+.swiper-pagination-bullet {
+  background: var(--gh-cream);
+  opacity: .45;
+}
+.swiper-pagination-bullet-active {
+  background: var(--gh-gold);
+  opacity: 1;
+}
+.swiper-button-prev, .swiper-button-next { color: var(--gh-gold); }
+.swiper-scrollbar-drag { background: rgba(var(--gh-gold-rgb), .6); }
+
+.box-slider-decor {
+  border: 1px solid rgba(var(--gh-gold-rgb), .35);
+  border-radius: 50%;
+}
+
+/* ---------- внутренние страницы: подзаголовок и фото-секции ---------- */
+
+#subheader::before,
+section.jarallax.text-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    rgba(46, 39, 33, .55) 0%,
+    rgba(46, 39, 33, .45) 50%,
+    rgba(46, 39, 33, .72) 100%);
+}
+#subheader > .container,
+section.jarallax.text-light > .container {
+  position: relative;
+  z-index: 2;
+}
+#subheader h1 { color: var(--gh-cream); }
+#subheader .crumb, #subheader .crumb a { color: rgba(var(--gh-cream-rgb), .8); }
+#subheader .crumb li .active { color: var(--gh-gold); }
+#subheader .crumb li:after { color: rgba(var(--gh-gold-rgb), .7); }
+
+/* ---------- светлые секции и карточки ---------- */
+
+.bg-light { background: var(--gh-cream) !important; }
+.bg-grey { background: var(--gh-grey, #EDE6D9); }
+.bg-white { background: var(--gh-card) !important; }
+.bg-white-50 { background: rgba(var(--gh-cream-rgb), .5); }
+.bg-white-60 { background: rgba(var(--gh-cream-rgb), .6); }
+.bg-white-75 { background: rgba(var(--gh-cream-rgb), .75); }
+.bg-white-85 { background: rgba(var(--gh-cream-rgb), .85); }
+.bg-white-op-5 { background: rgba(var(--gh-cream-rgb), .5); }
+
+.border-grey { border: solid 1px rgba(var(--gh-brown-rgb), .14); }
+
+.relative.p-4.bg-white.border-grey {
+  border-radius: 8px;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.relative.p-4.bg-white.border-grey:hover {
+  box-shadow: 0 18px 44px rgba(var(--gh-brown-rgb), .14);
+  transform: translateY(-3px);
+}
+
+.rounded-10 {
+  box-shadow: 0 12px 30px rgba(var(--gh-brown-rgb), .14);
+}
+
+.shape-mask-1 {
+  box-shadow: 0 30px 60px rgba(var(--gh-brown-rgb), .22);
+}
+
+.box-highlight { background: rgba(var(--gh-gold-rgb), .16); }
+
+/* ---------- заголовки-декор ---------- */
+
+.subtitle {
+  color: var(--gh-gold-deep);
+  text-transform: uppercase;
+  letter-spacing: .34em;
+  font-size: 12px;
+  font-weight: 500;
+}
+.text-light .subtitle, .subtitle.id-color { color: var(--gh-gold); }
+.text-light .subtitle.id-color { color: var(--gh-gold); }
+
+.small-border {
+  background: var(--gh-gold);
+  width: 60px;
+  height: 2px;
+}
+.text-light .small-border { background: var(--gh-gold); }
+
+.separator span i { color: var(--gh-gold); }
+
+h5.title, .p-tagline { color: var(--gh-brown-deep); }
+
+/* ---------- иконки, преимущества, отзывы ---------- */
+
+.icon-box { border-color: rgba(var(--gh-gold-rgb), .55); }
+.icon-box i { color: var(--gh-gold-deep); }
+.icon-box:hover {
+  background: var(--gh-gold);
+  box-shadow: 5px 5px 30px 0 rgba(var(--gh-gold-rgb), .35);
+}
+.icon-box:hover i, .icon-box:hover span { color: var(--gh-brown-deep); }
+.text-light .icon-box { border-color: rgba(var(--gh-cream-rgb), .25); }
+.text-light .icon-box i { color: var(--gh-gold); }
+
+.feature-box-small-icon i,
+.feature-box-small-icon-2 i { color: var(--gh-gold-deep); }
+.dark .feature-box-small-icon i { color: var(--gh-gold); }
+
+.de_testi blockquote,
+.testimonial-list blockquote {
+  color: var(--body-font-color);
+}
+.icofont-quote-left.id-color { color: var(--gh-gold); }
+
+.ratings i { color: var(--gh-gold); }
+
+/* ---------- формы ---------- */
+
+.form-default input[type=text],
+.form-default input[type=email],
+.form-default input[type=password],
+.form-default input[type=number],
+.form-default input[type=date],
+.form-default input[type=tel],
+.form-default textarea,
+.form-default select {
+  background: var(--gh-card);
+  border: solid 1px rgba(var(--gh-brown-rgb), .22);
+  color: var(--gh-brown);
+  border-radius: 4px;
+}
+.form-default input:focus,
+.form-default textarea:focus,
+.form-default select:focus {
+  border-color: var(--gh-gold);
+  box-shadow: 0 0 0 4px rgba(var(--gh-gold-rgb), .18);
+  outline: none;
+}
+.form-default input::placeholder,
+.form-default textarea::placeholder {
+  color: rgba(var(--gh-brown-rgb), .45);
+}
+
+.text-light .form-default input[type=text],
+.text-light .form-default input[type=email],
+.text-light .form-default textarea,
+.text-light .form-default select {
+  background: rgba(var(--gh-cream-rgb), .07);
+  border-color: rgba(var(--gh-cream-rgb), .28);
+  color: var(--gh-cream);
+}
+
+.form-border input[type=text]:focus,
+.form-border textarea:focus,
+.form-underline input[type=email]:focus,
+.form-border input[type=date]:focus,
+.form-border select:focus {
+  box-shadow: 0 0 0 4px rgba(var(--gh-gold-rgb), .22);
+}
+
+/* ---------- таблицы, прайс, бейджи ---------- */
+
+.table-pricing thead { color: var(--gh-brown-deep); }
+.de_pricing-table .d-head { color: var(--gh-cream); }
+.de_pricing-tables { border-color: rgba(var(--gh-brown-rgb), .18); }
+
+.ribbon { background: var(--gh-olive); color: var(--gh-cream); }
+.pricing-table .ribbon { background: var(--gh-olive); color: var(--gh-cream); }
+.pricing-table.table-featured .mid { color: var(--gh-brown-deep); }
+
+.date-post, .widget-post .date, .style-2 .date-box { color: var(--gh-brown-deep); }
+
+.widget_tags li a {
+  background: var(--gh-gold);
+  color: var(--gh-brown-deep);
+}
+.widget_tags li a:hover { background: var(--gh-brown); color: var(--gh-gold); }
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link { color: var(--gh-brown-deep); }
+
+.accordion-button:not(.collapsed) { color: var(--gh-gold-deep); }
+
+blockquote { border-left-color: var(--gh-gold); }
+
+.ul-style-2 li:before, .ul-style-3 li:after, .ul-style-4 li:before { color: var(--gh-gold-deep); }
+.text-light .ul-style-2 li:before, .text-light .ul-style-3 li:after { color: var(--gh-gold); }
+
+/* ---------- футер ---------- */
+
+footer {
+  background: var(--gh-brown-deep);
+  border-top: 1px solid rgba(var(--gh-gold-rgb), .35);
+  color: var(--dark-body-font-color);
+}
+footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
+  color: var(--gh-cream);
+}
+footer .widget h3, footer .widget h4, footer .widget h5 {
+  color: var(--gh-gold);
+}
+footer a { color: rgba(var(--gh-cream-rgb), .74); }
+footer a:hover { color: var(--gh-gold); }
+footer .small-border { background: var(--gh-gold); }
+footer .social-icons a { color: rgba(var(--gh-cream-rgb), .8); }
+footer .social-icons a:hover { color: var(--gh-gold); }
+footer.footer-light {
+  background: linear-gradient(45deg,
+    rgba(var(--gh-gold-rgb), .14) 0%,
+    rgba(var(--gh-gold-rgb), .14) 100%);
+}
+
+.subfooter {
+  background: rgba(46, 39, 33, .6);
+  border-top: 1px solid rgba(var(--gh-gold-rgb), .18);
+}
+
+/* ---------- служебные элементы ---------- */
+
+#back-to-top { background: var(--gh-gold); }
+#back-to-top:hover { background: var(--gh-brown); }
+
+#preloader {
+  background: var(--gh-brown-deep);
+}
+.spinner > div { background: var(--gh-gold); }
+
+#cookieConsent a.cookieConsentOK { color: var(--gh-brown-deep); }
+
+.owl-theme .owl-dots .owl-dot span { background: rgba(var(--gh-gold-rgb), .4); }
+.owl-theme .owl-dots .owl-dot.active span { background: var(--gh-gold); }
+.owl-arrow span { color: var(--gh-brown-deep); }
+
+.de_countdown { border-color: var(--gh-gold); }
+
+/* ---------- контраст на золотых поверхностях ---------- */
+
+.bg-color.text-light,
+.bg-color.text-light p,
+.bg-color.text-light span,
+.bg-color.text-light li {
+  color: rgba(46, 39, 33, .82);
+}
+.bg-color.text-light h1, .bg-color.text-light h2, .bg-color.text-light h3,
+.bg-color.text-light h4, .bg-color.text-light h5, .bg-color.text-light h6 {
+  color: var(--gh-brown-deep);
+}
+.bg-color .text-white { color: var(--gh-brown-deep) !important; }
+
+/* вуаль на фото-карточках номеров — глубокий коричневый вместо золота */
+.gradient-trans-color-bottom {
+  background: linear-gradient(180deg, rgba(46, 39, 33, 0) 0%, rgba(46, 39, 33, .92) 100%);
+}
+.gradient-trans-color-bottom-5 {
+  background: linear-gradient(180deg, rgba(46, 39, 33, 0) 0%, rgba(46, 39, 33, .5) 100%);
+}
+
+/* стрелки каруселей и кнопка «наверх» — коричневый глиф на золоте */
+.owl-custom-nav .btn-prev:before,
+.owl-custom-nav .btn-next:before {
+  color: var(--gh-brown-deep);
+}
+.owl-arrow { background: var(--gh-gold); }
+.owl-arrow .prev:before,
+.owl-arrow .next:before {
+  color: var(--gh-brown-deep);
+}
+#back-to-top { border-radius: 3px; }
+#back-to-top:before { color: var(--gh-brown-deep) !important; }
+
+/* ---------- адаптив ---------- */
+
+@media only screen and (max-width: 992px) {
+  .btn-main, a.btn-line { padding: 11px 24px; }
+  h1.slider-title { font-size: 44px; }
+}
+@media only screen and (max-width: 767px) {
+  h1.slider-title { font-size: 34px; }
+  .subtitle { letter-spacing: .24em; }
+}

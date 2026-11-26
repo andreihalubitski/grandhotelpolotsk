@@ -10,27 +10,26 @@
     box-sizing: border-box;
 }
 
-/* —— Фон вокруг подножки: родной светлый цвет сайта —— */
+/* —— Фон вокруг подножки: прозрачный, фон задаёт секция сайта —— */
 *:has(> #block-search),
 *:has(> * > #block-search) {
-    background: #F7F7F7;   /* исходный цвет сайта из первой версии вашего файла */
+    background: transparent;
 }
 
-/* —— ПОДНОЖКА: белая карточка со скруглёнными углами —— */
+/* —— ПОДНОЖКА: кремовая карточка в фирменной палитре —— */
 #block-search {
-    background: #FFFFFF;               /* карточка белая */
+    background: #FDFBF7;
     width: calc(100% - 32px);
     max-width: 1200px;
     margin: 40px auto;
     padding: 24px 0;
-    border-radius: 40px;
-    box-shadow: 0 12px 32px rgba(28, 32, 40, .10);
-    /* overflow: hidden; — включите, если собственный фон виджета будет торчать
-       из-за скруглений; проверьте после этого, не обрезается ли раскрытый календарь */
+    border-radius: 24px;
+    border: 1px solid rgba(201, 169, 106, .4);
+    box-shadow: 0 16px 40px rgba(46, 39, 33, .18);
 }
 
 #block-search.--inner {
-    background: #FFFFFF;
+    background: #FDFBF7;
 }
 
 .tl-container {
