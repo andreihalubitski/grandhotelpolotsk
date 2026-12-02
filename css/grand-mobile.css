@@ -1,0 +1,231 @@
+/* ============================================================
+   ГРАНД ОТЕЛЬ 4★ ПОЛОЦК — мобильный слой (UI/UX)
+   Подключается ПОСЛЕ grand-premium.css на всех страницах.
+   Только фирменная палитра: Gold #C9A96A · Cream #F5F0E8
+   Dark Brown #4A3F35 / #2E2721 · Olive #415220.
+   Самодостаточное бургер-меню + нижний CTA + компактнее герой.
+   ============================================================ */
+
+/* Служебные элементы мобильной панели скрыты по умолчанию (в т.ч. на десктопе),
+   показываются только при раскрытом меню на мобильном. */
+.gh-nav-brand,
+.gh-nav-close { display: none; }
+
+/* На десктопе меню не меняем: overview-ссылки мобильного аккордеона скрыты. */
+@media only screen and (min-width: 993px) {
+  #mainmenu li.gh-overview { display: none; }
+}
+
+/* ---------- бургер: иконка рисуется CSS, не зависит от шрифта ---------- */
+@media only screen and (max-width: 992px) {
+  #menu-btn {
+    display: block;
+    position: relative;
+    float: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #menu-btn:before,
+  #menu-btn:after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gh-cream, #F5F0E8);
+    transition: transform .25s ease, top .25s ease, box-shadow .25s ease;
+  }
+  #menu-btn:before { top: 15px; box-shadow: 0 7px 0 var(--gh-cream, #F5F0E8); }
+  #menu-btn:after  { top: 29px; }
+  header.gh-nav-open #menu-btn:before {
+    top: 22px; box-shadow: none; transform: rotate(45deg);
+  }
+  header.gh-nav-open #menu-btn:after {
+    top: 22px; transform: rotate(-45deg);
+  }
+}
+
+/* ---------- раскрытое меню: полноэкранная панель ---------- */
+@media only screen and (max-width: 992px) {
+  body.gh-nav-open { overflow: hidden; }
+
+  header.gh-nav-open #mainmenu {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 86px 24px 48px !important;
+    background: var(--gh-brown-deep, #2E2721) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    z-index: 3000;
+  }
+  header.gh-nav-open #mainmenu li {
+    width: 100% !important;
+    display: block;
+    border-bottom: 1px solid rgba(201, 169, 106, .18);
+  }
+  header.gh-nav-open #mainmenu > li > a {
+    display: block;
+    position: relative;
+    padding: 16px 40px 16px 4px;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: .04em;
+    color: var(--gh-cream, #F5F0E8);
+  }
+  header.gh-nav-open #mainmenu > li > a:hover,
+  header.gh-nav-open #mainmenu > li > a.active { color: var(--gh-gold, #C9A96A); }
+
+  /* шеврон у пунктов с подменю */
+  header.gh-nav-open #mainmenu > li.gh-has-sub > a:after {
+    content: "";
+    position: absolute;
+    right: 10px; top: 50%;
+    width: 9px; height: 9px;
+    border-right: 2px solid var(--gh-gold, #C9A96A);
+    border-bottom: 2px solid var(--gh-gold, #C9A96A);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform .25s ease;
+  }
+  header.gh-nav-open #mainmenu > li.gh-sub-open > a:after {
+    transform: translateY(-30%) rotate(225deg);
+  }
+
+  /* подменю — аккордеон (переопределяем шаблонные visibility:hidden/opacity:0) */
+  header.gh-nav-open #mainmenu li ul {
+    display: none;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 8px 14px !important;
+    margin: 0 !important;
+    visibility: hidden;
+    opacity: 0;
+  }
+  header.gh-nav-open #mainmenu li.gh-sub-open > ul {
+    display: block;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  header.gh-nav-open #mainmenu li ul li { border-bottom: 0; }
+  header.gh-nav-open #mainmenu li ul a {
+    display: block;
+    padding: 11px 4px;
+    font-size: 15.5px;
+    color: rgba(245, 240, 232, .82);
+  }
+  header.gh-nav-open #mainmenu li ul a:hover { color: var(--gh-gold, #C9A96A); background: none; }
+  header.gh-nav-open #mainmenu li.gh-overview > a {
+    color: var(--gh-gold, #C9A96A);
+    font-weight: 600;
+    letter-spacing: .05em;
+  }
+
+  /* брендовая шапка панели и кнопка закрытия */
+  .gh-nav-brand,
+  .gh-nav-close { display: none; }
+  body.gh-nav-open .gh-nav-brand {
+    display: block;
+    position: fixed;
+    top: 20px; left: 24px;
+    z-index: 3001;
+    height: 44px;
+  }
+  body.gh-nav-open .gh-nav-brand img { height: 44px; width: auto; }
+  body.gh-nav-open .gh-nav-close {
+    display: block;
+    position: fixed;
+    top: 18px; right: 18px;
+    z-index: 3002;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 169, 106, .5);
+    background: rgba(201, 169, 106, .12);
+    color: var(--gh-cream, #F5F0E8);
+    font-size: 26px; line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.gh-nav-open .gh-nav-close:hover { background: var(--gh-gold, #C9A96A); color: var(--gh-brown-deep, #2E2721); }
+}
+
+/* ---------- компактнее герой и подзаголовок на телефоне ----------
+   Явная высота .v-center (не min-height:0): слайдер height:100% иначе
+   схлопывает секцию в 0 и обрезается overflow-hidden. */
+@media only screen and (max-width: 767px) {
+  .v-center { height: 76vh; min-height: 480px; }
+  .swiper { height: 100%; min-height: 0; }
+  #subheader { padding: 62px 0; }
+  #subheader h1 { font-size: 30px; }
+  h1.slider-title { font-size: 32px; }
+  h2 { font-size: 28px; }
+}
+@media only screen and (max-width: 575px) {
+  .v-center { height: 74vh; min-height: 460px; }
+  #subheader { padding: 54px 0; }
+  #subheader h1 { font-size: 26px; }
+  h1.slider-title { font-size: 28px; }
+  h2 { font-size: 25px; }
+}
+
+/* ---------- нижняя панель CTA: Позвонить / Забронировать ---------- */
+.gh-cta-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1500;
+  display: none;
+  gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(46, 39, 33, .97);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(201, 169, 106, .35);
+}
+.gh-cta-bar a {
+  flex: 1;
+  text-align: center;
+  padding: 13px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gh-cta-call { border: 1px solid var(--gh-gold, #C9A96A); color: var(--gh-cream, #F5F0E8); }
+.gh-cta-call:hover { background: rgba(201, 169, 106, .16); color: var(--gh-cream, #F5F0E8); }
+.gh-cta-book { background: var(--gh-gold, #C9A96A); color: var(--gh-brown-deep, #2E2721); border: 1px solid var(--gh-gold, #C9A96A); }
+.gh-cta-book:hover { background: var(--gh-cream, #F5F0E8); color: var(--gh-brown-deep, #2E2721); }
+
+@media only screen and (max-width: 992px) {
+  body.gh-cta-visible { padding-bottom: 66px; }
+  body.gh-cta-visible .gh-cta-bar { display: flex; }
+  body.gh-nav-open .gh-cta-bar { display: none !important; }
+}
+@media only screen and (min-width: 993px) {
+  .gh-cta-bar { display: none !important; }
+}
+
+/* ---------- комфортные тап-зоны ---------- */
+@media only screen and (max-width: 767px) {
+  .btn-main, a.btn-line, a.btn-border { min-height: 46px; }
+  .sw-text-wrapper a.btn-main, .sw-text-wrapper a.btn-line { margin-bottom: 10px; }
+}
