@@ -45,6 +45,31 @@ src="https://www.facebook.com/tr?id=2174679643449398&ev=PageView&noscript=1"
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114367495" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<style id="gh-mobile-critical">
+/* критичные мобильные правила: живут в HTML и не зависят от кэша внешних CSS */
+@media only screen and (max-width: 992px) {
+  header #mainmenu { display: none; }
+  header.menu-open #mainmenu {
+    display: block; position: absolute; width: 100%;
+    background: #2E2721; border-top: 1px solid rgba(201, 169, 106, .35);
+    max-height: calc(100vh - 90px); overflow-y: auto; padding: 10px 20px 40px;
+  }
+  header.menu-open #mainmenu li ul { background: none; border: none; box-shadow: none; }
+  .swiper-button-prev, .swiper-button-next { color: #C9A96A; }
+}
+@media only screen and (max-width: 767px) {
+  header .logo-main, header .logo-scroll { display: none !important; }
+  header .logo-mobile { display: block !important; }
+  #subheader { padding: 90px 0; }
+  #subheader h1 { font-size: 34px; }
+  .swiper-inner { background-size: cover; background-position: center; }
+}
+@media only screen and (max-width: 575px) {
+  #subheader h1 { font-size: 28px; }
+  .sw-text-wrapper a.btn-main, .sw-text-wrapper a.btn-line { display: block; width: 100%; margin: 0 0 10px; }
+  .swiper-button-prev, .swiper-button-next { transform: scale(.7); }
+}
+</style>
 </head>
 <body style="margin:0;background:#F5F0E8;color:#4A3F35;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center">
 <div style="padding:24px">

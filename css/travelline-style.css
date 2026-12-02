@@ -54,3 +54,10 @@
         border-radius: 12px;
     }
 }
+/* —— Плавучая кнопка Travelline («Узнать цены») — фирменные цвета —— */
+[class*="tl-"][class*="button"],
+[class*="tl-"][class*="btn"] {
+  background: #C9A96A !important;
+  color: #4A3F35 !important;
+  border-color: #C9A96A !important;
+}

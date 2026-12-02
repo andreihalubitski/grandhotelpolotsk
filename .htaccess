@@ -1,0 +1,12 @@
+# Гранд Отель — кэш и MIME: HTML всегда сверяется с сервером,
+# версионированные CSS/JS (?v=...) кэшируются надолго
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js
+  AddType image/svg+xml .svg
+</IfModule>
