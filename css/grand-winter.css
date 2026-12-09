@@ -1,0 +1,227 @@
+/* ============================================================
+   ГРАНД ОТЕЛЬ — зимний сезонный слой «Новый год 2027»
+   Только фирменная палитра: Gold #C9A96A · Cream #F5F0E8
+   Dark Brown #4A3F35 / #2E2721 · Olive #415220 (оттенки/прозрачность).
+   Активируется js/grand-winter.js (класс body.gh-winter),
+   сезон: 1 декабря — 10 января. Вне сезона слой не включается.
+   Подключается ПОСЛЕ grand-mobile.css на всех страницах.
+   ============================================================ */
+
+/* ---------- кнопка «Новый год 2027» в главном меню ---------- */
+
+/* внешняя ссылка сохраняет шаблонные отступы (25px / 18px у smaller),
+   чтобы пилюля была по центру строки меню в обоих состояниях шапки */
+body.gh-winter #mainmenu li.gh-winter-ny { float: left; }
+
+body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill span.gh-ny-pill-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .05em;
+  text-transform: none;
+  white-space: nowrap;
+  border-bottom: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D9C08E 0%, #C9A96A 55%, #B08D52 100%);
+  color: #2E2721;
+  border: 1px solid rgba(245, 240, 232, .55);
+  animation: ghNyPulse 2.6s ease-out infinite;
+  transition: transform .2s ease, filter .2s ease;
+}
+body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill span.gh-ny-pill-in svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill:hover span.gh-ny-pill-in,
+body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill:focus-visible span.gh-ny-pill-in {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill.gh-ny-current span.gh-ny-pill-in {
+  outline: 2px solid rgba(245, 240, 232, .75);
+  outline-offset: 2px;
+}
+
+@keyframes ghNyPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(201, 169, 106, .55), 0 2px 10px rgba(46, 39, 33, .35); }
+  70%  { box-shadow: 0 0 0 9px rgba(201, 169, 106, 0), 0 2px 10px rgba(46, 39, 33, .35); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 169, 106, 0), 0 2px 10px rgba(46, 39, 33, .35); }
+}
+
+/* компактное меню на десктопах: контейнер шаблона ограничен 1200px,
+   колонка меню ~805px — 8 пунктов в исходном размере не помещаются */
+@media only screen and (min-width: 993px) {
+  body.gh-winter #mainmenu > li { margin-right: 12px; }
+  body.gh-winter #mainmenu > li > a.menu-item { font-size: 14px; letter-spacing: .02em; }
+  body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill span.gh-ny-pill-in {
+    font-size: 12px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+}
+
+/* мобильное бургер-меню: золотой баннер первым пунктом панели */
+@media only screen and (max-width: 992px) {
+  body.gh-winter header.gh-nav-open #mainmenu li.gh-winter-ny {
+    border-bottom: 0;
+    margin: 0 0 14px;
+  }
+  body.gh-winter header.gh-nav-open #mainmenu li.gh-winter-ny > a.gh-ny-pill {
+    display: block;
+    padding: 0 !important;
+  }
+  body.gh-winter header.gh-nav-open #mainmenu li.gh-winter-ny a.gh-ny-pill span.gh-ny-pill-in {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-size: 16px;
+    padding: 15px 18px;
+    border-radius: 6px;
+    animation: none;
+    box-shadow: 0 6px 18px rgba(46, 39, 33, .4);
+  }
+  body.gh-winter header.gh-nav-open #mainmenu li.gh-winter-ny a.gh-ny-pill span.gh-ny-pill-in svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* ---------- золотая гирлянда по нижнему краю шапки ---------- */
+
+body.gh-winter header .gh-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 5;
+}
+body.gh-winter header .gh-garland:before,
+body.gh-winter header .gh-garland:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10px 4px,
+      rgba(217, 192, 142, 1) 0 2px,
+      rgba(201, 169, 106, .55) 2.6px,
+      rgba(201, 169, 106, 0) 4.6px),
+    linear-gradient(90deg,
+      rgba(201, 169, 106, 0),
+      rgba(201, 169, 106, .38) 12%,
+      rgba(201, 169, 106, .38) 88%,
+      rgba(201, 169, 106, 0));
+  background-size: 56px 12px, 100% 1px;
+  background-position: 0 0, 0 0;
+  background-repeat: repeat-x, no-repeat;
+}
+body.gh-winter header .gh-garland:before {
+  animation: ghTwinkle 2.2s ease-in-out infinite;
+}
+body.gh-winter header .gh-garland:after {
+  background-position: 28px 2px, 0 0;
+  animation: ghTwinkle 2.2s ease-in-out infinite 1.1s;
+}
+@keyframes ghTwinkle {
+  0%, 100% { opacity: .35; }
+  50%      { opacity: 1; }
+}
+
+/* ---------- снегопад на герое (кремовые снежинки) ---------- */
+
+body.gh-winter .gh-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+body.gh-winter .gh-snow i {
+  position: absolute;
+  top: -16px;
+  display: block;
+  border-radius: 50%;
+  background: #F5F0E8;
+  box-shadow: 0 0 6px rgba(245, 240, 232, .75);
+  opacity: var(--o, .6);
+  animation: ghSnowFall var(--d, 10s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+body.gh-winter .gh-snow i.gh-flake-x {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: rgba(245, 240, 232, .85);
+  font-style: normal;
+  font-size: var(--s, 12px);
+  line-height: 1;
+  animation-name: ghSnowFallSpin;
+}
+body.gh-winter .gh-snow.gh-paused i { animation-play-state: paused; }
+
+@keyframes ghSnowFall {
+  0%   { transform: translate3d(0, -16px, 0); }
+  100% { transform: translate3d(var(--x, 20px), var(--h, 800px), 0); }
+}
+@keyframes ghSnowFallSpin {
+  0%   { transform: translate3d(0, -16px, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--x, 20px), var(--h, 800px), 0) rotate(320deg); }
+}
+
+/* снег на НГ-лендинге — под текстом героя */
+body.gh-winter .gh-nyl-hero > .container { position: relative; z-index: 2; }
+body.gh-winter .gh-nyl-hero .gh-snow { z-index: 1; }
+
+/* ---------- сугробы-переходы внизу героя ---------- */
+
+body.gh-winter .gh-drift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 4;
+  pointer-events: none;
+  line-height: 0;
+}
+body.gh-winter .gh-drift svg {
+  display: block;
+  width: 100%;
+  height: 52px;
+}
+@media only screen and (max-width: 767px) {
+  body.gh-winter .gh-drift svg { height: 34px; }
+}
+
+/* точки слайдера остаются читаемыми на кремовом сугробе */
+body.gh-winter .swiper-pagination-bullet {
+  box-shadow: 0 0 0 1px rgba(74, 63, 53, .5);
+}
+
+/* ---------- снежинки-акценты у подзаголовков секций ---------- */
+
+body.gh-winter .subtitle:before,
+body.gh-winter .subtitle:after {
+  content: "\2744";
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0;
+  margin: 0 10px;
+  opacity: .75;
+  vertical-align: 1px;
+}
+
+/* ---------- уважение к prefers-reduced-motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body.gh-winter .gh-snow { display: none; }
+  body.gh-winter #mainmenu li.gh-winter-ny a.gh-ny-pill span.gh-ny-pill-in { animation: none; }
+  body.gh-winter header .gh-garland:before,
+  body.gh-winter header .gh-garland:after { animation: none; opacity: .8; }
+}
