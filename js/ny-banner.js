@@ -2,7 +2,7 @@
   var KEY = 'ghNyNight2026';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) { return; }
   var page = location.pathname.split('/').pop() || 'index.html';
-  if (page === 'reservation.html' || page === 'booking.html') return;
+  if (page === 'reservation.html' || page === 'booking.html' || page === 'new-year.html') return;
 
   function open() {
     try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
@@ -19,13 +19,13 @@
       '<div class="gh-ny-kicker">31 декабря 2026 — 1 января 2027</div>' +
       '<h2 class="gh-ny-title">Новогодняя ночь в гостинице «Гранд Отель»</h2>' +
       '<ul class="gh-ny-list">' +
-      '<li>Праздничный банкет в ресторане «Гранд Паб»</li>' +
-      '<li>Встреча Нового года в историческом центре Полоцка</li>' +
-      '<li>Номера для гостей праздника — гибкие тарифы</li>' +
+      '<li>Новогодняя ночь + номер — всё в одном</li>' +
+      '<li>Банкет и программа — 200 руб./чел., шампанское включено</li>' +
+      '<li>Номера от 259 руб. на двоих, дети до 9 лет бесплатно</li>' +
       '</ul>' +
-      '<div class="gh-ny-note">Программа вечера и стоимость — по запросу при бронировании. Количество мест ограничено.</div>' +
+      '<div class="gh-ny-note">Осталось всего 30 мест! Бронируйте заранее.</div>' +
       '<div class="gh-ny-actions">' +
-      '<a class="gh-ny-btn" href="reservation.html">Забронировать</a>' +
+      '<a class="gh-ny-btn" href="new-year.html">Программа и цены</a>' +
       '<a class="gh-ny-btn-line" href="tel:+375214491880">+375 (214) 49-18-80</a>' +
       '</div></div></div>';
     document.body.appendChild(ov);
